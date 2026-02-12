@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frontend Web Developer · Portfolio</title>
+  <style>
+    /* ----- PURA CSS YAHI HAI ----- */
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background:#f9fafc;
+      color:#2c3e4f;
+      line-height:1.6;
+    }
+    .container{max-width:1200px;margin:0 auto;padding:0 24px;}
+    section{padding:80px 0;}
+    .btn{
+      display:inline-block;
+      background:#2c3e4f;
+      color:white;
+      padding:14px 32px;
+      border-radius:40px;
+      text-decoration:none;
+      transition:0.2s;
+    }
+    .btn:hover{
+      background:#3a7ca5;
+      transform:translateY(-2px);
+    }
+    .btn-budget{background:#e67e22;}
+    .btn-budget:hover{background:#d35400;}
+    
+    header{
+      background:white;
+      padding:20px 0;
+      border-bottom:1px solid #eef2f5;
+      position:sticky;
+      top:0;
+    }
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+    .logo{
+      background:#eef2f5;
+      padding:6px 16px;
+      border-radius:30px;
+      font-weight:600;
+    }
+    .nav-links{display:flex;gap:36px;}
+    .nav-links a{
+      text-decoration:none;
+      color:#5b6874;
+    }
+    
+    .hero{
+      background:white;
+      text-align:center;
+      padding:100px 0;
+    }
+    .hero h1{font-size:3.4rem;margin-bottom:18px;}
+    .value-statement{
+      background:#e5f0f7;
+      padding:20px 32px;
+      border-radius:48px;
+      margin:24px 0;
+      color:#2c3e4f;
+    }
+    
+    .skills-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+      gap:32px;
+      margin-top:40px;
+    }
+    .skill-card{
+      background:white;
+      padding:32px 28px;
+      border-radius:14px;
+      border:1px solid #eef2f5;
+    }
+    .skill-tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:20px;
+    }
+    .skill-tag{
+      background:#f9fafc;
+      padding:10px 20px;
+      border-radius:40px;
+      border:1px solid #eef2f5;
+    }
+    
+    .pricing-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+      gap:24px;
+      margin-top:40px;
+    }
+    .pricing-card{
+      background:white;
+      padding:32px 24px;
+      border-radius:14px;
+      border:1px solid #eef2f5;
+      position:relative;
+    }
+    .budget-card{
+      border-top:4px solid #e67e22;
+      background:#fef0e7;
+    }
+    .popular-card{
+      border:2px solid #3a7ca5;
+      background:#e5f0f7;
+    }
+    .badge{
+      position:absolute;
+      top:-12px;
+      left:50%;
+      transform:translateX(-50%);
+      background:#e67e22;
+      color:white;
+      padding:6px 18px;
+      border-radius:30px;
+      font-size:0.8rem;
+    }
+    .popular-badge{
+      background:#3a7ca5;
+    }
+    .price{
+      font-size:2.2rem;
+      font-weight:700;
+      margin:20px 0;
+    }
+    .features{
+      list-style:none;
+      margin:24px 0;
+    }
+    .features li{
+      padding:8px 0;
+      border-bottom:1px solid #eef2f5;
+    }
+    .features li:before{
+      content:"✓";
+      color:#2e7d5e;
+      margin-right:10px;
+    }
+    
+    .contact-form{
+      max-width:600px;
+      margin:0 auto;
+      background:white;
+      padding:48px;
+      border-radius:14px;
+      border:1px solid #eef2f5;
+    }
+    .form-group{margin-bottom:24px;}
+    label{
+      display:block;
+      margin-bottom:8px;
+      font-weight:500;
+    }
+    input,textarea,select{
+      width:100%;
+      padding:16px;
+      border:1px solid #d0d7de;
+      border-radius:10px;
+      font-size:1rem;
+    }
+    input:focus,textarea:focus,select:focus{
+      border-color:#3a7ca5;
+      outline:none;
+      box-shadow:0 0 0 4px rgba(58,124,165,0.1);
+    }
+    .submit-btn{
+      background:#3a7ca5;
+      color:white;
+      padding:16px 36px;
+      border:none;
+      border-radius:40px;
+      font-size:1.1rem;
+      width:100%;
+      cursor:pointer;
+    }
+    
+    footer{
+      text-align:center;
+      padding:32px 0;
+      border-top:1px solid #eef2f5;
+      color:#5b6874;
+    }
+    
+    @media(max-width:700px){
+      .hero h1{font-size:2.4rem;}
+      .nav-links{display:none;}
+      .logo{margin:0 auto;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <span class="logo">Frontend Dev</span>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Frontend Web Developer</h1>
+      <div class="value-statement">
+        ✦ Low budget to enterprise — quality code for every stage ✦
+      </div>
+      <a href="#pricing" class="btn btn-budget">💰 Low Budget</a>
+      <a href="#contact" class="btn" style="margin-left:12px;">Start Project</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <h2 style="font-size:2rem; margin-bottom:30px;">About</h2>
+      <div style="background:white; padding:40px; border-radius:14px; border:1px solid #eef2f5;">
+        <p style="font-size:1.2rem; color:#5b6874;">
+          <strong>Frontend developer</strong> specializing in responsive, accessible interfaces.
+        </p>
+        <div style="background:#fef0e7; padding:20px; border-radius:12px; margin-top:24px; border-left:4px solid #e67e22;">
+          <strong>💰 Low budget?</strong> Students, startups, small businesses — flexible pricing available.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <h2 style="font-size:2rem; margin-bottom:30px;">Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3 style="font-size:1.5rem;">⚡ Frontend</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">HTML5</span>
+            <span class="skill-tag">CSS3</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">Responsive</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3 style="font-size:1.5rem;">⚛️ React</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">React</span>
+            <span class="skill-tag">Next.js</span>
+            <span class="skill-tag">Tailwind</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3 style="font-size:1.5rem;">🛠️ Git</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Git</span>
+            <span class="skill-tag">GitHub</span>
+            <span class="skill-tag">npm</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <h2 style="font-size:2rem; margin-bottom:30px;">Pricing</h2>
+      <div class="pricing-grid">
+        <div class="pricing-card budget-card">
+          <div class="badge">🪙 LOW BUDGET</div>
+          <h3 style="font-size:1.5rem; margin-top:20px;">Starter</h3>
+          <div class="price">₹5,000</div>
+          <ul class="features">
+            <li>Single landing page</li>
+            <li>Responsive design</li>
+            <li>2 revisions</li>
+            <li>3 day delivery</li>
+          </ul>
+          <a href="#contact" class="btn btn-budget" style="width:100%; text-align:center;">Start Small</a>
+        </div>
+        
+        <div class="pricing-card">
+          <h3 style="font-size:1.5rem;">Essentials</h3>
+          <div class="price">₹15,000</div>
+          <ul class="features">
+            <li>3 pages</li>
+            <li>Contact form</li>
+            <li>3 revisions</li>
+            <li>5 day delivery</li>
+          </ul>
+          <a href="#contact" class="btn" style="width:100%; text-align:center;">Get Started</a>
+        </div>
+        
+        <div class="pricing-card popular-card">
+          <div class="badge popular-badge">⭐ POPULAR</div>
+          <h3 style="font-size:1.5rem; margin-top:20px;">Professional</h3>
+          <div class="price">₹35,000</div>
+          <ul class="features">
+            <li>5 pages</li>
+            <li>React/Next.js</li>
+            <li>Unlimited revisions</li>
+            <li>3 months support</li>
+          </ul>
+          <a href="#contact" class="btn" style="width:100%; text-align:center; background:#3a7ca5;">Best Value</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <h2 style="font-size:2rem; margin-bottom:30px; text-align:center;">Contact</h2>
+      <div class="contact-form">
+        <form action="https://formspree.io/f/xgolaezj" method="POST">
+          <div class="form-group">
+            <label>Name *</label>
+            <input type="text" name="name" required>
+          </div>
+          <div class="form-group">
+            <label>Email *</label>
+            <input type="email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label>Plan</label>
+            <select name="plan">
+              <option>Starter (₹5,000)</option>
+              <option>Essentials (₹15,000)</option>
+              <option>Professional (₹35,000)</option>
+              <option>Custom / Student</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message *</label>
+            <textarea name="message" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="submit-btn">📨 Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2025 Frontend Web Developer · low budget friendly · privacy first</p>
+    </div>
+  </footer>
+</body>
+  </html>
